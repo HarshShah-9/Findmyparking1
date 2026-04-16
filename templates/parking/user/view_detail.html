@@ -1,0 +1,58 @@
+{% extends 'homepg.html' %}
+{% load static %}
+
+{% block content %}
+{% include 'parking/user/usernavbar.html' %}
+
+<div class="premium-page-wrapper">
+    <div class="digital-ticket">
+        <div class="ticket-header {% if booking.status == 'Pending' %}gold-gradient{% else %}emerald-gradient{% endif %}">
+            <div class="ticket-top">
+                <span class="brand-text">FIND MY PARKING PREMIUM</span>
+                <span class="status-glass">{{ booking.status|upper }}</span>
+            </div>
+            <h1 class="slot-display">Slot #{{ booking.slot.slot_number }}</h1>
+            <p class="area-display">{{ booking.slot.area.name }}</p>
+        </div>
+
+        <div class="ticket-body">
+            <div class="perforation">
+                <div class="circle-cut left"></div>
+                <div class="dash-line"></div>
+                <div class="circle-cut right"></div>
+            </div>
+
+            <div class="ticket-footer">
+                <div class="fare-info">
+                    <label>TOTAL AMOUNT PAID</label>
+                    <div class="price-display">₹{{ booking.total_amount }}</div>
+                </div>
+                
+                <div class="qr-box">
+                    {% if booking.status == 'Completed' %}
+                        <i class="fas fa-qrcode"></i>
+                    {% else %}
+                        <i class="fas fa-lock" style="opacity: 0.3;"></i>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="ticket-actions">
+            {% if booking.status == 'Completed' %}
+                <button onclick="window.print()" class="btn-download">
+                    <i class="fas fa-file-invoice"></i> SAVE TICKET
+                </button>
+            {% else %}
+                <div class="payment-warning">
+                    <p><i class="fas fa-exclamation-triangle"></i> Payment required to download ticket.</p>
+                    <a href="#" class="btn-download" style="text-decoration: none; display: block; background: #d97706;">
+                        PROCEED TO PAY
+                    </a>
+                </div>
+            {% endif %}
+            <a href="{% url 'my_bookings' %}" class="btn-return">View Bookings</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

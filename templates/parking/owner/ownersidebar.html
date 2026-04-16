@@ -1,0 +1,83 @@
+<div class="sidebar">
+    <div class="sidebar-header">
+        <i class="fa-solid fa-square-p"></i>
+        <span><span>Admin</span></span>
+    </div>
+
+    <ul class="sidebar-menu">
+        <li class="menu-item active">
+            <a href="{% url 'owner_dashboard' %}">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li class="menu-label">Management</li>
+        <li class="menu-item">
+            <a href="{% url 'total_bookings' %}">Total Bookings</a>
+                <i class="fa-solid fa-calendar-check"></i>
+                
+            </a>
+        </li>
+
+        <li class="menu-item">
+            {% if slot.id %}
+                 <a href="{% url 'slot_detail' slot_id=slot.id %}">View Details</a>
+            {% else %}
+                <span>No ID Available</span>
+            {% endif %}
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Slot Details</span>
+            </a>
+        </li>
+
+        <li class="menu-item">
+            <a href="{% url 'add_parking' %}">
+                <i class="fa-solid fa-circle-plus"></i>
+                <span>Add Parking Area</span>
+            </a>
+        </li>
+
+        <li class="menu-label">Reports</li>
+        <li class="menu-item">
+            <a href="{% url 'earnings_report' %}">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Earnings</span>
+            </a>
+        </li>
+
+        <li class="menu-item">
+            <a href="{% url 'registered_users' %}">                <i class="fa-solid fa-users"></i>
+                <span>Registered Users</span>
+            </a>
+        </li>
+
+        <li class="menu-label">System</li>
+        <li class="menu-item">
+            <a href="{% url 'owner_settings' %}">
+                <i class="fa-solid fa-gears"></i>
+                <span>Settings</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="sidebar-footer">
+    <div class="user-info">
+    <img src="https://ui-avatars.com/api/?name={{ request.user.first_name|default:request.user.email|urlencode }}+{{ request.user.last_name|urlencode }}&background=2a5298&color=fff" alt="User">        
+        <div class="details">
+            <p class="name">
+                {% if request.user.first_name %}
+                    {{ request.user.first_name }}
+                    {{ request.user.last_name }}
+                {% else %}
+                    {{ request.user.email|truncatechars:15 }}
+                {% endif %}
+            </p>
+            <p class="role">Parking Owner</p>
+        </div>
+    </div>
+    <a href="{% url 'logout' %}" class="logout-icon" title="Logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+    </a>
+</div>
+</div>

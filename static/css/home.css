@@ -1,0 +1,1805 @@
+/* --- General Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #f4f8fb;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Skyline + Road Background */
+body::before {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 220px;
+    z-index: -1;
+    background-repeat: repeat-x;
+    background-size: 800px 220px;
+    opacity: 0.12;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='220' viewBox='0 0 800 220'%3E%3Crect x='40' y='80' width='60' height='100' fill='%230d6efd'/%3E%3Crect x='120' y='50' width='80' height='130' fill='%230b5ed7'/%3E%3Crect x='230' y='90' width='70' height='90' fill='%230d6efd'/%3E%3Crect x='320' y='60' width='90' height='120' fill='%230b5ed7'/%3E%3Crect x='440' y='85' width='75' height='95' fill='%230d6efd'/%3E%3Crect x='540' y='55' width='85' height='125' fill='%230b5ed7'/%3E%3Crect x='650' y='95' width='60' height='85' fill='%230d6efd'/%3E%3Crect x='0' y='180' width='800' height='40' fill='%23343a40'/%3E%3Cline x1='0' y1='200' x2='800' y2='200' stroke='white' stroke-width='3' stroke-dasharray='20,20'/%3E%3Crect x='150' y='165' width='40' height='15' rx='3' fill='white'/%3E%3Ccircle cx='160' cy='182' r='5' fill='black'/%3E%3Ccircle cx='180' cy='182' r='5' fill='black'/%3E%3Crect x='500' y='165' width='45' height='15' rx='3' fill='white'/%3E%3Ccircle cx='512' cy='182' r='5' fill='black'/%3E%3Ccircle cx='532' cy='182' r='5' fill='black'/%3E%3C/svg%3E");
+}
+
+/* --- Navbar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background-color: #0d6efd;
+    position: relative;
+    z-index: 1001;
+}
+
+.logo a {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #cfe2ff;
+}
+
+/* --- Hero Section --- */
+.hero {
+    height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(to right, rgba(13,110,253,0.9), rgba(13,110,253,0.7));
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn-primary {
+    padding: 12px 25px;
+    border: none;
+    background-color: white;
+    color: #0d6efd;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* --- Features Section --- */
+.features {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.features h2 {
+    margin-bottom: 40px;
+    font-size: 30px;
+    color: #0d6efd;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    width: 280px;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+}
+
+/* --- User Navbar Profile Dropdown --- */
+.user-profile-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    margin-left: 15px;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #fff;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    z-index: 1000;
+    padding: 10px 0;
+    text-align: left;
+}
+
+.dropdown-menu a {
+    color: #333 !important;
+    padding: 10px 20px;
+    margin: 0;
+    display: block;
+    font-size: 14px;
+}
+
+.user-profile-container:hover .dropdown-menu {
+    display: block;
+}
+
+/* --- Consolidated About Us Section --- */
+.about-us {
+    padding: 80px 10%;
+    background-color: #ffffff;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-image {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 20px 20px 0px #f0f8ff; /* Light blue offset to match theme */
+}
+
+.about-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-text h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.about-text h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #0d6efd; /* Switched to blue to match your primary theme */
+    margin-top: 10px;
+}
+
+.about-text p {
+    line-height: 1.8;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.about-stats {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.stat-item h4 {
+    font-size: 1.8rem;
+    color: #0d6efd;
+    margin-bottom: 0;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .about-text h2::after { margin: 10px auto; }
+    
+    .about-stats { justify-content: center; }
+    
+    .feature-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* =========================================
+   Find Parking Page Styles
+   ========================================= */
+
+/* Main Container */
+.find-parking-container {
+    min-height: 80vh;
+    background-color: #f4f8fb; /* Matches your body background */
+    padding-bottom: 60px;
+}
+
+/* --- Search Hero Section --- */
+.search-hero {
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.1), rgba(13, 110, 253, 0.05));
+    padding: 80px 20px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.search-hero h1 {
+    font-size: 2.5rem;
+    color: #0d6efd; /* Primary theme color */
+    margin-bottom: 25px;
+}
+
+/* Search Form Alignment */
+.search-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Target the input field generated by Django {{ form.city }} */
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.search-form input[type="text"]:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
+}
+
+/* Primary Button (if not already fully styled in home.css) */
+.btn-primary {
+    padding: 14px 28px;
+    background-color: #0d6efd;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+/* --- Results Section --- */
+.results-section {
+    padding: 60px 8%;
+}
+
+.results-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+/* Feature Container Grid (Using Flexbox) */
+.feature-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Feature Card (Parking Area) */
+.feature-card {
+    background: white;
+    padding: 30px;
+    width: 320px;
+    border-radius: 12px;
+    box-shadow: 0px 8px 24px rgba(0,0,0,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left; /* Make text align left inside the card */
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0px 12px 30px rgba(0,0,0,0.1);
+}
+
+.feature-card h3 {
+    font-size: 1.4rem;
+    color: #0d6efd;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+}
+
+.feature-card p {
+    color: #475569;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.feature-card strong {
+    color: #1e293b;
+}
+
+/* Outline Button (View Slots) */
+.btn-outline {
+    display: inline-block;
+    margin-top: auto; /* Pushes the button to the bottom of the card */
+    padding: 12px 20px;
+    border: 2px solid #0d6efd;
+    color: #0d6efd;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+}
+
+.btn-outline:hover {
+    background-color: #0d6efd;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* "Empty" State Formatting */
+.feature-container > p {
+    font-size: 1.2rem;
+    color: #64748b;
+    text-align: center;
+    width: 100%;
+    padding: 40px;
+    background: white;
+    border-radius: 8px;
+    border: 1px dashed #cbd5e1;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .search-form {
+        flex-direction: column;
+    }
+    
+    .search-form input[type="text"], .btn-primary {
+        width: 100%;
+    }
+    
+    .feature-card {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+
+/* --- Find Parking Search Page --- */
+
+.find-parking-container {
+    min-height: 80vh;
+    padding-bottom: 80px;
+    background-color: #f4f8fb;
+}
+
+/* Search Section Styling */
+.search-hero {
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.08), rgba(13, 110, 253, 0.03));
+    padding: 70px 20px;
+    text-align: center;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.search-hero h1 {
+    font-size: 2.8rem;
+    color: #0d6efd;
+    margin-bottom: 20px;
+}
+
+.search-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Targeting the Django form input */
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 15px 20px;
+    font-size: 16px;
+    border: 2px solid #0d6efd;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-form input[type="text"]:focus {
+    box-shadow: 0 0 8px rgba(13, 110, 253, 0.25);
+}
+
+/* Results Section Styling */
+.results-section {
+    padding: 50px 8%;
+}
+
+.results-section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #333;
+    font-size: 1.8rem;
+}
+
+/* Grid for Parking Areas */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.parking-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: 0.3s ease;
+    border: 1px solid #f1f5f9;
+}
+
+.parking-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(13, 110, 253, 0.1);
+}
+
+.parking-card h3 {
+    color: #0d6efd;
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+}
+
+.parking-card p {
+    color: #666;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.btn-outline {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    margin-top: 15px;
+    padding: 12px;
+    border: 2px solid #0d6efd;
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* Ensure the link looks exactly like the button */
+a.btn-primary {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    color: white; /* Keep text white on hover */
+}
+
+
+/* --- Contact Page Styles --- */
+.contact-wrapper {
+    padding: 80px 10%;
+    background-color: #f4f8fb;
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    max-width: 1100px;
+    width: 100%;
+}
+
+/* Left Section */
+.contact-info {
+    background: #0d6efd;
+    color: white;
+    padding: 50px;
+}
+
+.contact-info h2 { font-size: 2.2rem; margin-bottom: 20px; }
+.contact-info p { opacity: 0.9; line-height: 1.6; margin-bottom: 30px; }
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+/* Right Section */
+.contact-form-card {
+    padding: 50px;
+}
+
+.contact-form-card h3 {
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.contact-input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.contact-input:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+.success-msg {
+    color: #28a745;
+    background: #e9f7ef;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .contact-container { grid-template-columns: 1fr; }
+    .contact-info { padding: 30px; }
+}
+
+
+
+
+
+
+/* Navbar Dropdown Enhancements */
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Space between icon and text */
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.dropdown-menu a i {
+    width: 18px; /* Fixed width so text aligns perfectly */
+    color: #0d6efd; /* Primary blue theme */
+    font-size: 16px;
+}
+
+.dropdown-menu a:hover {
+    background-color: #f0f7ff;
+    color: #0d6efd;
+}
+
+.dropdown-menu hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 5px 0;
+}
+
+
+.form-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-input:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+}
+
+
+/* --- Fix for Avatar Circle --- */
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    background-color: #ffffff;
+    color: #0d6efd;
+    border-radius: 50%;
+    display: flex;         /* Use flexbox for perfect centering */
+    align-items: center;   /* Vertical center */
+    justify-content: center; /* Horizontal center */
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: 0.3s;
+    line-height: 1;        /* Prevents text from shifting down */
+}
+
+.avatar-circle:hover {
+    background-color: #f0f7ff;
+    transform: scale(1.05);
+}
+
+/* --- Phone Number & Form Styling --- */
+.form-group {
+    margin-bottom: 20px; /* Consistent spacing between all rows */
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* This ensures the Phone Number input matches your screenshots */
+.contact-input, .form-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-input:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+.messages-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1000;
+    max-width: 300px;
+}
+
+.alert {
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: slideIn 0.5s ease-out;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-left: 5px solid #28a745;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+
+
+/* --- Modern Add Vehicle Page --- */
+
+.vehicle-form-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    background-color: #f0f4f8; /* Soft light blue background */
+    padding: 40px 20px;
+}
+
+.vehicle-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 550px;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(13, 110, 253, 0.08); /* Soft blue shadow */
+    border: 1px solid rgba(13, 110, 253, 0.05);
+}
+
+.vehicle-card h2 {
+    color: #1e293b;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.vehicle-card p.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+/* Form Row for Number and Type */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Premium Input Styling */
+.form-input {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 15px;
+    color: #1e293b;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    background-color: #ffffff;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+    outline: none;
+}
+
+/* Submit Button */
+.btn-save-vehicle {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 10px;
+}
+
+.btn-save-vehicle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.3);
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: #0d6efd;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .form-row { grid-template-columns: 1fr; }
+    .vehicle-card { padding: 30px 20px; }
+}
+
+/* --- Box Table Design --- */
+
+.vehicle-page-container {
+    background-color: #f8fafc;
+    padding: 60px 20px;
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+}
+
+.input-table-card {
+    background: white;
+    width: 100%;
+    max-width: 700px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.table-header {
+    background: #0d6efd;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.table-header h2 { margin: 0; font-size: 1.5rem; }
+.table-header p { margin: 5px 0 0; opacity: 0.8; font-size: 0.9rem; }
+
+/* The actual "Table" grid */
+.box-table {
+    display: flex;
+    flex-direction: column;
+}
+
+.table-row {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.split-row {
+    flex-direction: row; /* Side by side on desktop */
+}
+
+.cell-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #e2e8f0;
+}
+
+.cell-group:last-child { border-right: none; }
+
+/* Label Cells */
+.label-cell {
+    background-color: #f1f5f9;
+    padding: 12px 20px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #475569;
+    text-transform: uppercase;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Input Cells */
+.input-cell {
+    padding: 10px;
+}
+
+.input-cell input, .input-cell select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid transparent; /* Hidden border until focus */
+    background: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.2s;
+}
+
+.input-cell input:focus {
+    background: #fdfdfd;
+    color: #0d6efd;
+}
+
+/* Footer & Buttons */
+.table-footer {
+    padding: 30px;
+    background: #f8fafc;
+    display: flex;
+    gap: 15px;
+}
+
+.btn-submit-box {
+    flex: 2;
+    background: #0d6efd;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-submit-box:hover { background: #0b5ed7; }
+
+.btn-cancel {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    color: #64748b;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: white;
+}
+
+/* Responsive fix for the split row */
+@media (max-width: 600px) {
+    .split-row { flex-direction: column; }
+    .cell-group { border-right: none; border-bottom: 1px solid #e2e8f0; }
+}
+
+
+/* --- Box Table Container with SVG Footer --- */
+
+.vehicle-page-container {
+    background-color: #f8fafc; /* Keep the clean light background */
+    padding: 60px 20px 200px 20px; /* Large bottom padding to show the SVG */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    position: relative; /* Necessary to position the SVG footer */
+    
+    /* Apply your SVG here */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='220' viewBox='0 0 800 220'%3E%3Crect x='40' y='80' width='60' height='100' fill='%230d6efd'/%3E%3Crect x='120' y='50' width='80' height='130' fill='%230b5ed7'/%3E%3Crect x='230' y='90' width='70' height='90' fill='%230d6efd'/%3E%3Crect x='320' y='60' width='90' height='120' fill='%230b5ed7'/%3E%3Crect x='440' y='85' width='75' height='95' fill='%230d6efd'/%3E%3Crect x='540' y='55' width='85' height='125' fill='%230b5ed7'/%3E%3Crect x='650' y='95' width='60' height='85' fill='%230d6efd'/%3E%3Crect x='0' y='180' width='800' height='40' fill='%23343a40'/%3E%3Cline x1='0' y1='200' x2='800' y2='200' stroke='white' stroke-width='3' stroke-dasharray='20,20'/%3E%3Crect x='150' y='165' width='40' height='15' rx='3' fill='white'/%3E%3Ccircle cx='160' cy='182' r='5' fill='black'/%3E%3Ccircle cx='180' cy='182' r='5' fill='black'/%3E%3Crect x='500' y='165' width='45' height='15' rx='3' fill='white'/%3E%3Ccircle cx='512' cy='182' r='5' fill='black'/%3E%3Ccircle cx='532' cy='182' r='5' fill='black'/%3E%3C/svg%3E");
+    
+    background-repeat: repeat-x; /* Repeat horizontally across the screen */
+    background-position: bottom center; /* Stick it to the bottom */
+    background-size: 800px 220px; /* Keep the original SVG dimensions */
+}
+
+/* Ensure the Box Table is on top of the background */
+.input-table-card {
+    position: relative;
+    z-index: 2;
+    background: #ffffff; /* Make sure the card itself is white so it doesn't show the SVG through it */
+}
+
+
+
+
+/* --- Slot Detail Specifics --- */
+
+.bg-available { background: #198754 !important; } /* Green */
+.bg-occupied { background: #dc3545 !important; }  /* Red */
+
+.slot-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background-color: #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-card {
+    background: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.card-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.card-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.status-pill {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.status-pill.available { background: #e6fffa; color: #047481; }
+.status-pill.occupied { background: #fff5f5; color: #c53030; }
+
+.btn-submit-box.disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .slot-details-grid { grid-template-columns: 1fr; }
+    .detail-card { border-bottom: 1px solid #e2e8f0; }
+}
+
+
+/* --- Booking History Status Tags --- */
+
+.status-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.status-tag.completed { background: #d1fae5; color: #065f46; }
+.status-tag.pending { background: #fef3c7; color: #92400e; }
+.status-tag.cancelled { background: #fee2e2; color: #991b1b; }
+
+/* Styling for the history section header */
+.label-cell i {
+    margin-right: 8px;
+    color: #0d6efd;
+}
+
+
+
+
+
+
+/* --- My Bookings Page Container --- */
+.bookings-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.page-header {
+    margin-bottom: 40px;
+    border-left: 5px solid #0d6efd;
+    padding-left: 20px;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    color: #1e293b;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.page-header p {
+    color: #64748b;
+    margin-top: 5px;
+}
+
+/* --- Confirmation / Booking Form Styles --- */
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #f8fafc;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #0d6efd;
+    background-color: #fff;
+}
+
+select.form-control {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,..."); /* Optional arrow icon */
+}
+
+/* Ensure the table-row expands for the form */
+.box-table form {
+    display: contents;
+}
+
+
+/* --- My Bookings Grid --- */
+.bookings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+}
+
+.booking-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    border: 1px solid #eee;
+    transition: transform 0.2s;
+}
+
+.booking-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-status-bar {
+    padding: 8px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+.card-status-bar.pending { background: #fff3cd; color: #856404; }
+.card-status-bar.completed { background: #d4edda; color: #155724; }
+
+.card-body { padding: 20px; }
+
+.slot-tag {
+    background: #e7f1ff;
+    color: #0d6efd;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.booking-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.card-footer {
+    padding: 15px 20px;
+    background: #f8f9fa;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+
+
+
+/* --- My Vehicles Page Specific Styles --- */
+
+.vehicle-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+    border-color: #0d6efd;
+}
+
+/* The top section of the vehicle card */
+.vehicle-card .card-body {
+    padding: 25px;
+    flex-grow: 1;
+}
+
+.vehicle-type-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* Color coding by vehicle type */
+.badge-car { background: #e0f2fe; color: #0369a1; }
+.badge-bike { background: #fef3c7; color: #92400e; }
+
+.vehicle-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.vehicle-number {
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 1.1rem;
+    color: #64748b;
+    background: #f8fafc;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px dashed #cbd5e1;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+/* Action Footer */
+.vehicle-actions {
+    display: flex;
+    gap: 10px;
+    padding: 15px 25px;
+    background: #f8fafc;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-edit {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    background: #0d6efd;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.btn-edit:hover {
+    background: #0a58ca;
+}
+
+.btn-delete-icon {
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.btn-delete-icon:hover {
+    background: #dc2626;
+    color: white;
+}
+
+/* Empty State Styling */
+.empty-vehicle-container {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 20px;
+    border: 2px dashed #e2e8f0;
+}
+
+.empty-vehicle-container i {
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+
+
+
+
+.form-control {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.1);
+}
+
+.btn-cancel {
+    display: inline-block;
+    padding: 12px 25px;
+    color: #666;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.btn-cancel:hover {
+    color: #333;
+}
+
+
+
+.btn-delete {
+    background-color: #fee2e2; /* Light red background */
+    color: #dc2626; /* Dark red text */
+    border: 1px solid #fecaca;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-delete:hover {
+    background-color: #dc2626; /* Dark red on hover */
+    color: white;
+    border-color: #dc2626;
+}
+
+
+
+
+
+/* Add this to your home.css */
+.status-tag.occupied {
+    background-color: #fee2e2 !important;
+    color: #dc2626 !important;
+    border: 1px solid #fecaca;
+}
+
+.status-tag.available {
+    background-color: #d1fae5 !important;
+    color: #059669 !important;
+    border: 1px solid #a7f3d0;
+}
+
+
+
+/* Ensure the grid layout is active */
+.slots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.slot-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    text-align: center;
+}
+
+.status-tag.occupied {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 5px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.status-tag.available {
+    background: #d1fae5;
+    color: #059669;
+    padding: 5px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.btn-booked {
+    background: #94a3b8;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    width: 100%;
+    cursor: not-allowed;
+}
+
+
+
+
+
+
+
+/* Finish the Glassmorphism Badge */
+.status-glass {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Elegant Perforation (The Cut-out) */
+.perforation {
+    display: flex;
+    align-items: center;
+    margin: 30px -30px; /* Pulls notches outside the padding */
+    position: relative;
+}
+
+.circle-cut {
+    width: 32px;
+    height: 32px;
+    background: #f1f5f9; /* Must match the page wrapper background */
+    border-radius: 50%;
+    box-shadow: inset 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.circle-cut.left { margin-left: -16px; }
+.circle-cut.right { margin-right: -16px; }
+
+.dash-line {
+    flex: 1;
+    height: 0;
+    border-bottom: 2px dashed #e2e8f0;
+    margin: 0 10px;
+}
+
+/* Rich Typography Matrix */
+.info-matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.info-cell label {
+    font-size: 10px;
+    font-weight: 800;
+    color: #94a3b8;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.main-val {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 2px;
+}
+
+.sub-val {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Luxury Pricing Footer */
+.ticket-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.price-display {
+    font-size: 32px;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -1px;
+}
+
+.qr-box {
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    font-size: 40px;
+    color: #1e293b;
+}
+
+/* Premium Button Animation */
+.btn-download {
+    width: 100%;
+    background: #1e293b;
+    color: white;
+    padding: 18px;
+    border: none;
+    border-radius: 18px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(30, 41, 59, 0.25);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-download:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(30, 41, 59, 0.3);
+    background: #0f172a;
+}
+
+
+
+
+
+
+.payment-warning {
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.payment-warning p {
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+
+
+
+
+/* Category Headers */
+.category-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.category-header hr {
+    flex: 1;
+    border: none;
+    border-top: 1px solid #e2e8f0;
+}
+
+.badge-premium {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.badge-general {
+    background: #64748b;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Premium Card Special Styling */
+.slot-card.premium {
+    border: 2px solid #fde68a;
+    background: linear-gradient(to bottom, #ffffff, #fffbeb);
+}
+
+.slot-card.premium h3 {
+    color: #92400e;
+}
+
+/* Reusable Button inside Grid */
+.btn-slot {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-available { background: #0d6efd; color: white; }
+.btn-available:hover { background: #0b5ed7; transform: translateY(-2px); }
+
+.btn-occupied { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+
+
+
+
+/* Push occupied cards to look 'secondary' */
+.card-occupied {
+    opacity: 0.7;
+    filter: grayscale(0.2);
+    border: 1px dashed #cbd5e1 !important;
+    background: #f8fafc !important;
+}
+
+.btn-occupied {
+    background: #e2e8f0 !important;
+    color: #94a3b8 !important;
+    cursor: not-allowed;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.btn-available {
+    background: #0d6efd;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-available:hover {
+    background: #0b5ed7;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+}
+
+
+
+
+
+
+/* Container for the whole view */
+.compact-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Category Labels (PREMIUM/GENERAL) */
+.mini-category {
+    font-weight: bold;
+    color: #444;
+    margin: 20px 0 10px 0;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
+}
+
+/* The Grid Logic */
+.matrix-grid {
+    display: grid;
+    /* This creates as many columns as fit, each at least 80px wide */
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+/* Individual Slot Styling */
+.matrix-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    text-decoration: none !important; /* Removes the blue underline */
+    font-weight: bold;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+/* Color Coding */
+.general-avail {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    border: 1px solid #bbdefb;
+}
+
+.premium-avail {
+    background-color: #fff8e1;
+    color: #ffa000;
+    border: 1px solid #ffecb3;
+}
+
+.booked {
+    background-color: #f5f5f5;
+    color: #9e9e9e;
+    border: 1px solid #e0e0e0;
+    cursor: not-allowed;
+}
+
+.matrix-slot:hover:not(.booked) {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}

@@ -1,0 +1,74 @@
+{% extends 'homepg.html' %}
+{% load static %}
+
+{% block content %}
+{% include 'parking/user/usernavbar.html' %}
+
+<div class="vehicle-page-container">
+    <div class="input-table-card">
+        <div class="table-header {% if slot.is_available %}bg-available{% else %}bg-occupied{% endif %}">
+            <h2>Slot #{{ slot.slot_number }}</h2>
+            <p>{{ slot.area.name }} — {{ slot.area.city }}</p>
+        </div>
+
+        <div class="slot-details-grid">
+            <div class="detail-card">
+                <div class="card-label">Rate</div>
+                <div class="card-value">₹{{ slot.price_per_hour }}/hr</div>
+            </div>
+            <div class="detail-card">
+                <div class="card-label">Type</div>
+                <div class="card-value">{{ slot.slot_type }}</div>
+            </div>
+            <div class="detail-card">
+                <div class="card-label">Status</div>
+                <div class="card-value">
+                    {% if slot.is_available %}Available{% else %}Occupied{% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="box-table">
+            <div class="table-row" style="background: #f1f5f9;">
+                <div class="table-cell label-cell" style="width: 100%; border-right: none;">
+                    <i class="fas fa-history"></i> My Booking History for this Slot
+                </div>
+            </div>
+
+            {% if user_bookings %}
+                {% for booking in user_bookings %}
+                <div class="table-row">
+                    <div class="table-cell label-cell">
+                        {{ booking.start_time|date:"d M, Y" }}
+                    </div>
+                    <div class="table-cell input-cell">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span>
+                                <strong>{{ booking.vehicle.vehicle_name }}</strong> 
+                                <small>({{ booking.start_time|date:"H:i" }} - {{ booking.end_time|date:"H:i" }})</small>
+                            </span>
+                            <span class="status-tag {{ booking.status|lower }}">
+                                {{ booking.status }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="table-row">
+                    <div class="table-cell input-cell" style="text-align: center; color: #94a3b8; padding: 30px;">
+                        You haven't booked this slot yet.
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="table-footer">
+            {% if slot.is_available %}
+                <a href="{% url 'book_slot' slot.id %}" class="btn-submit-box">Book</a>
+            {% endif %}
+            <a href="{% url 'find_parking' %}" class="btn-cancel">Back to Search</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

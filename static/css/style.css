@@ -1,0 +1,185 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Base Card - Substantial & Square */
+.auth-card {
+    background: #fff;
+    width: 100%;
+    max-width: 550px; /* Wider for Signup */
+    padding: 45px;    /* More internal space */
+    border-radius: 28px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* Login specific size boost */
+.login-card {
+    max-width: 480px;  /* Increased from 400px */
+    min-height: 480px; /* Force it to stay square-ish */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-card h2 {
+    text-align: center;
+    color: #1e3c72;
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+/* Flexbox Row for Signup */
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.flex-3 { flex: 3; }
+.flex-1 { flex: 1; }
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+/* Larger, cleaner inputs */
+.form-group input, 
+.form-group select {
+    width: 100%;
+    padding: 14px 14px 14px 42px;
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    background: #f8f9fa;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #2a5298;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(42,82,152,0.1);
+}
+
+.form-group i {
+    position: absolute;
+    left: 14px;
+    bottom: 15px; /* Aligned with larger input */
+    color: #aaa;
+    font-size: 16px;
+}
+
+/* Stronger Button */
+.auth-btn {
+    width: 100%;
+    padding: 16px;
+    background: #2a5298;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.auth-btn:hover {
+    background: #1e3c72;
+    transform: translateY(-2px);
+}
+
+.error-box {
+    background: #fff5f5;
+    color: #c00;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    border: 1px solid #ffcdd2;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+}
+
+.auth-switch a {
+    color: #2a5298;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 500px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .auth-card {
+        padding: 30px 20px;
+    }
+}
+
+/* Ensure the wrapper allows side-by-side behavior */
+.dashboard-wrapper {
+    display: flex;
+    width: 100%;
+}
+
+.sidebar {
+    width: 260px; /* Sidebar width */
+    height: 100vh;
+    position: fixed; /* Stays fixed on the left */
+    left: 0;
+    top: 0;
+    z-index: 1000; /* Keeps it above the background */
+}
+
+.main-content {
+    /* MAGIC LINE: This pushes the data out from behind the sidebar */
+    margin-left: 260px; 
+    
+    /* Ensure it takes up the rest of the screen */
+    width: calc(100% - 260px); 
+    padding: 40px;
+    min-height: 100vh;
+    background-color: #f8fafc;
+}
+
+/* Mobile Fix: On small screens, hide the margin */
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+    .sidebar {
+        display: none; /* You can add a toggle button later */
+    }
+}

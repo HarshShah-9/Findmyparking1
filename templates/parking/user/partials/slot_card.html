@@ -1,0 +1,22 @@
+<div class="slot-card {% if is_premium %}premium{% endif %} {% if slot.is_currently_occupied %}card-occupied{% endif %}">
+    <div class="slot-header">
+        <h3>Slot #{{ slot.slot_number }}</h3>
+        <span class="price-tag">₹{{ slot.price_per_hour }}/hr</span>
+    </div>
+    
+    <div class="slot-body">
+        {% if slot.is_currently_occupied %}
+            <div class="status-tag occupied">
+                <i class="fas fa-lock"></i> BOOKED
+            </div>
+            <button class="btn-slot btn-occupied" disabled>Occupied</button>
+        {% else %}
+            <div class="status-tag available">
+                <i class="fas fa-check-circle"></i> AVAILABLE
+            </div>
+            <a href="{% url 'slot_detail' slot.id %}" class="btn-slot btn-available">
+                <i class="fas fa-plus-circle"></i> BOOK NOW
+            </a>
+        {% endif %}
+    </div>
+</div>

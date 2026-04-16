@@ -1,0 +1,48 @@
+{% extends 'homepg.html' %}
+{% load static %}
+
+{% block content %}
+{% include 'parking/user/usernavbar.html' %}
+
+<div class="vehicle-page-container">
+    <div class="input-table-card">
+        <div class="table-header">
+            <h2><i class="fas fa-edit"></i> Update Vehicle Details</h2>
+            <p>Editing: <strong>{{ vehicle.vehicle_name }}</strong></p>
+        </div>
+
+        <form method="POST" class="box-table">
+            {% csrf_token %}
+            
+            <div class="table-row">
+                <div class="table-cell label-cell">Vehicle Nickname</div>
+                <div class="table-cell input-cell">
+                    <input type="text" name="vehicle_name" value="{{ vehicle.vehicle_name }}" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="table-row">
+                <div class="table-cell label-cell">Plate Number</div>
+                <div class="table-cell input-cell">
+                    <input type="text" name="vehicle_number" value="{{ vehicle.vehicle_number }}" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="table-row">
+                <div class="table-cell label-cell">Vehicle Type</div>
+                <div class="table-cell input-cell">
+                    <select name="vehicle_type" class="form-control">
+                        <option value="2 wheeler" {% if vehicle.vehicle_type == '2 wheeler' %}selected{% endif %}>2 Wheeler (Bike/Scooter)</option>
+                        <option value="4 wheeler" {% if vehicle.vehicle_type == '4 wheeler' %}selected{% endif %}>4 Wheeler (Car/SUV)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-footer">
+                <button type="submit" class="btn-submit-box">Save Changes</button>
+                <a href="{% url 'my_vehicles' %}" class="btn-cancel">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'homeow.html' %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    {% include 'parking/owner/ownersidebar.html' %}
+
+    <main class="main-content">
+        <div class="table-container">
+            <div class="table-header">
+                <h2>All Bookings</h2>
+                
+                <form method="GET" class="filter-form">
+                    <input type="text" name="search" placeholder="Search user or slot..." value="{{ request.GET.search }}">
+                    
+                    <select name="status" onchange="this.form.submit()">
+                        <option value="">All Statuses</option>
+                        <option value="Pending" {% if current_status == "Pending" %}selected{% endif %}>Pending</option>
+                        <option value="Completed" {% if current_status == "Completed" %}selected{% endif %}>Completed</option>
+                        <option value="Cancelled" {% if current_status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+                    </select>
+                    
+                    <button type="submit" class="btn-search">Search</button>
+                </form>
+            </div>
+
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Customer</th>
+                        <th>Slot</th>
+                        <th>Duration</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in bookings %}
+                    <tr>
+                        <td>#{{ b.id }}</td>
+                        <td><strong>{{ b.user.username }}</strong></td>
+                        <td>{{ b.slot.slot_number }}</td>
+                        <td>{{ b.start_time|date:"d M, H:i" }}</td>
+                        <td>₹{{ b.total_amount }}</td>
+                        <td>
+                            <span class="badge {{ b.status|lower }}">
+                                {{ b.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{% url 'slot_detail' slot_id=b.slot.id %}" class="btn-view">View Slot</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="empty-state">No bookings found matching your criteria.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+{% endblock %}

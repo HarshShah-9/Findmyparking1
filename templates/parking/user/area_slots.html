@@ -1,0 +1,37 @@
+{% extends 'homepg.html' %}
+{% block content %}
+{% include 'parking/user/usernavbar.html' %}
+
+<div class="vehicle-page-container">
+    <div class="bookings-wrapper">
+        <div class="page-header">
+            <h1><i class="fas fa-parking"></i> Slots in {{ area.name }}</h1>
+            <p>{{ area.city }} | {{ area.total_slots }} Total Spaces</p>
+        </div>
+
+        {% if premium_slots %}
+        <div class="category-header">
+            <span class="badge-premium"><i class="fas fa-crown"></i> PREMIUM SLOTS</span>
+            <hr>
+        </div>
+        <div class="slots-grid">
+            {% for slot in premium_slots %}
+                {% include 'parking/user/partials/slot_card.html' with slot=slot is_premium=True %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="category-header" style="margin-top: 50px;">
+            <span class="badge-general"><i class="fas fa-car"></i> GENERAL SLOTS</span>
+            <hr>
+        </div>
+        <div class="slots-grid">
+            {% for slot in general_slots %}
+                {% include 'parking/user/partials/slot_card.html' with slot=slot %}
+            {% empty %}
+                <div class="empty-state">No General slots available in this area.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

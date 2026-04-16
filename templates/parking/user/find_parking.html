@@ -1,0 +1,36 @@
+{% extends 'homepg.html' %}
+{% load static %}
+
+{% block content %}
+{% include 'parking/user/usernavbar.html' %}
+
+<div class="find-parking-container">
+    <section class="search-hero">
+        <h1>Find Your Spot</h1>
+        <form method="GET" class="search-form">
+            {{ form.city }}
+            <button type="submit" class="btn-primary">Search</button>
+        </form>
+    </section>
+
+    <section class="results-section">
+    <div class="container">
+        <h2>Available Parking Areas</h2>
+        <div class="results-grid">
+            {% for area in results %}
+            <div class="parking-card">
+                <h3>📍 {{ area.name }}</h3>
+                <p><strong>City:</strong> {{ area.city }}</p>
+                <p>{{ area.address }}</p>
+                <p><strong>Total Slots:</strong> {{ area.total_slots }}</p>
+                <a href="{% url 'area_slots' area.id %}" class="btn-outline">View Slots</a>
+            </div>
+            {% empty %}
+            <p style="text-align: center; width: 100%;">No parking areas found in this city.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+</div>
+
+{% endblock %}

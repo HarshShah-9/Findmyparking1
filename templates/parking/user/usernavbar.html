@@ -1,0 +1,51 @@
+<nav class="navbar">
+    <div class="logo">
+        <a href="{% url 'home' %}">Find My Parking</a>
+    </div>
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        
+        {% if user.is_authenticated %}
+            <a href="{% url 'find_parking' %}">Parking Location</a>
+            <a href="{% url 'my_bookings' %}">My Bookings</a>
+            <a href="{% url 'contact' %}">Contact Us</a>
+
+            <div class="user-profile-container">
+                <div class="avatar-circle">
+                    {{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper|default:user.email|slice:":1"|upper }}
+                </div>
+                
+                <div class="dropdown-menu">
+                    <div class="user-info">
+                        <small>Logged in as</small>
+                        <strong>{{ user.email }}</strong>
+                        <br>
+                        <small>{{ user.phone_number|default:"" }}</small>
+                    </div>
+                    <hr>
+                    
+                    <a href="{% url 'add_vehicle' %}">
+                        <i class="fas fa-car-side"></i> Add Vehicles Info
+                    </a>
+
+                    <a href="{% url 'my_vehicles' %}">
+                        <i class="fas fa-car"></i> My Vehicles
+                    </a>
+
+                    <a href="{% url 'update_profile' %}">
+                        <i class="fas fa-user-edit"></i> Update Profile
+                    </a>
+
+                    <hr>
+                    <a href="{% url 'logout' %}" class="logout-link">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        {% else %}
+            <a href="#about">About Us</a>
+            <a href="{% url 'contact' %}">Contact Us</a>
+            <a href="{% url 'login' %}" class="login-btn">Login / Register</a>
+        {% endif %}
+    </div>
+</nav>

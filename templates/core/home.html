@@ -1,0 +1,68 @@
+
+{% extends 'homepg.html' %}
+{% block content %}
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Find My Parking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    {% include 'parking/user/usernavbar.html' %}
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Parking Easily & Quickly</h1>
+            <p>Your smart solution to locate and book parking spaces anytime.</p>
+            <button class="btn-primary">Find Parking Now</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>Why Choose Us?</h2>
+        <div class="feature-container">
+            <div class="feature-card">
+                <h3>📍 Smart Location</h3>
+                <p>Find nearby parking spots instantly with real-time updates.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🚗 Easy Booking</h3>
+                <p>Reserve your parking slot in just a few clicks.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🏢 Secure Parking</h3>
+                <p>Safe and verified parking locations across the city.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about-us" class="about-section">
+        <div class="container">
+            <h2>About Us</h2>
+            <hr>
+            <p>Welcome to our platform. We specialize in connecting users with the services they need through a seamless role-based experience.</p>
+            <div class="about-features">
+                <p><strong>For Users:</strong> Easy access to personalized dashboards and bookings.</p>
+                <p><strong>For Owners:</strong> Comprehensive management tools for your business.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Find My Parking. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'homeow.html' %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    {% include 'parking/owner/ownersidebar.html' %}
+
+    <main class="main-content">
+        <div class="form-container">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2>Add New Parking Slot</h2>
+                    <p>Assign a new individual space to one of your parking areas.</p>
+                </div>
+
+                <form method="POST" class="styled-form">
+                    {% csrf_token %}
+                    
+                    {% for field in form %}
+                        <div class="form-group">
+                            <label>{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <small class="error-text">{{ field.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn-submit">Add Slot</button>
+                    <a href="{% url 'owner_dashboard' %}" class="btn-cancel">Back to Dashboard</a>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

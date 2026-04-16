@@ -1,0 +1,102 @@
+{% extends 'homeow.html' %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    {% include 'parking/owner/ownersidebar.html' %}
+
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-text">
+                <h1>Owner Dashboard</h1>
+                <p>Overview of your parking business for today, {% now "D, d M Y" %}</p>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'add_slot' %}" class="btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-plus"></i> Add New Slot
+                </a>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fa-solid fa-car"></i></div>
+                <div class="stat-info">
+                    <h3>{{ total_bookings|default:0 }}</h3>
+                    <p>Total Bookings</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                <div class="stat-info">
+                    <h3>₹{{ today_revenue|default:0|floatformat:2 }}</h3>
+                    <p>Today's Revenue</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fa-solid fa-square-p"></i></div>
+                <div class="stat-info">
+                    <h3>{{ available_slots|default:0 }} / {{ total_slots|default:0 }}</h3>
+                    <p>Available Slots</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-body">
+            <div class="content-card table-container">
+                <div class="card-header">
+                    <h2>Recent Bookings</h2>
+                    <a href="{% url 'total_bookings' %}" class="view-all">View All</a>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Slot ID</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in recent_bookings %}
+                        <tr>
+                            <td>{{ booking.user.get_full_name|default:booking.user.username }}</td>
+                            <td>{{ booking.slot.slot_number }}</td>
+                            <td>{{ booking.start_time|date:"h:i A" }}</td>
+                            <td>
+                                <span class="status-badge {% if booking.status == 'Completed' %}success{% elif booking.status == 'Pending' %}warning{% else %}danger{% endif %}">
+                                    {{ booking.status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 40px; color: #94a3b8;">
+                                <i class="fa-solid fa-inbox" style="font-size: 24px; display: block; margin-bottom: 10px;"></i>
+                                No bookings found for your parking areas yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="content-card slot-view">
+                <div class="card-header">
+                    <h2>Live Occupancy</h2>
+                </div>
+                <div class="progress-container">
+                    <p>Current Occupancy ({{ occupancy_percent|floatformat:0 }}%)</p>
+                    <div class="progress-bar" style="background: #e2e8f0; border-radius: 10px; height: 12px; overflow: hidden; margin-top: 10px;">
+                        <div class="progress-fill" style="width: {{ occupancy_percent|default:0 }}%; background: #4f46e5; height: 100%; transition: width 0.5s ease;"></div>    
+                    </div>
+                    <p style="font-size: 12px; margin-top: 15px; color: #64748b; line-height: 1.5;">
+                        <strong>Status:</strong> {{ available_slots|default:0 }} slots available out of {{ total_slots|default:0 }} total.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'homeow.html' %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    {% include 'parking/owner/ownersidebar.html' %}
+
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-text">
+                <h1>Registered Customers</h1>
+                <p>Users who have booked your parking spaces.</p>
+            </div>
+            <div class="header-actions">
+                <form method="GET" style="display: flex; gap: 10px;">
+                    <input type="text" name="search" placeholder="Search by name or email..." value="{{ query|default:'' }}" class="form-input">
+                    <button type="submit" class="btn-primary">Search</button>
+                </form>
+            </div>
+        </header>
+
+        <div class="dashboard-body">
+            <div class="content-card table-container">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>User Profile</th>
+                            <th>Email</th>
+                            <th>Last Booking Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for customer in customers %}
+                        <tr>
+                            <td class="user-cell">
+                                <img src="https://ui-avatars.com/api/?name={{ customer.username }}&background=random" class="avatar-sm">
+                                <div>
+                                    <td>{{ registered_user.first_name }} {{ registered_user.last_name }}</td>
+                                    <span class="sub-text">ID: #{{ customer.id }}</span>
+                                </div>
+                            </td>
+                            <td>{{ customer.email }}</td>
+                            <td>{{ customer.last_booking|date:"d M Y, h:i A" }}</td>
+                            <td>
+                                <a href="mailto:{{ customer.email }}" class="btn-outline-sm">
+                                    <i class="fa-solid fa-envelope"></i> Contact
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="empty-state">
+                                No registered users found for your parking areas.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'homeow.html' %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    {% include 'parking/owner/ownersidebar.html' %}
+
+    <main class="main-content">
+        <div class="form-container">
+            <div class="form-card">
+                <div class="form-header">
+                    <i class="fa-solid fa-square-plus"></i>
+                    <h2>Register New Parking Area</h2>
+                    <p>Enter the details of your parking facility to start accepting bookings.</p>
+                </div>
+
+                <form method="POST" class="styled-form">
+                    {% csrf_token %}
+                    
+                    {% for field in form %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <span class="error-text">{{ field.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Create Parking Area</button>
+                        <a href="{% url 'owner_dashboard' %}" class="btn-cancel">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

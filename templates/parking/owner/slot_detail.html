@@ -1,0 +1,54 @@
+{% extends 'homeow.html' %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    {% include 'parking/owner/ownersidebar.html' %}
+
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-text">
+                <h1>Slot: {{ slot.slot_number }}</h1>
+                <p>{{ slot.area.name }} — {{ slot.slot_type }} Section</p>
+            </div>
+            <div class="status-indicator {% if slot.is_available %}online{% else %}offline{% endif %}">
+                {% if slot.is_available %}Available{% else %}Occupied / Maintenance{% endif %}
+            </div>
+        </header>
+
+        <div class="detail-grid">
+            <div class="content-card">
+                <h3>Update Slot Information</h3>
+                <form method="POST" class="detail-form">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </form>
+            </div>
+
+            <div class="content-card">
+                <h3>Booking History for this Slot</h3>
+                <table class="detail-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for b in bookings %}
+                        <tr>
+                            <td>{{ b.user.username }}</td>
+                            <td>{{ b.created_at|date:"d M" }}</td>
+                            <td><span class="status-badge {{ b.status|lower }}">{{ b.status }}</span></td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3">No history found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

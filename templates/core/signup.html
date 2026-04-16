@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="auth-card">
+    <h2>Create Account</h2>
+
+    {% if form.errors %}
+        <div class="error-box">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <p>{{ field.label }}: {{ error|striptags }}</p>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>First Name</label>
+                <i class="fa-solid fa-user"></i>
+                {{ form.first_name }}
+            </div>
+            <div class="form-group">
+                <label>Last Name</label>
+                <i class="fa-solid fa-user"></i>
+                {{ form.last_name }}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <i class="fa-solid fa-phone"></i>
+            {{ form.phone_number }}
+        </div>
+
+        <div class="form-row">
+            <div class="form-group flex-3">
+                <label>Email Address</label>
+                <i class="fa-solid fa-envelope"></i>
+                {{ form.email }}
+            </div>
+            <div class="form-group flex-1">
+                <label>Age</label>
+                <i class="fa-solid fa-calendar"></i>
+                {{ form.age }}
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Password</label>
+                <i class="fa-solid fa-lock"></i>
+                {{ form.password }}
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <i class="fa-solid fa-lock"></i>
+                {{ form.confirm_password }}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Role</label>
+            <i class="fa-solid fa-user-tag"></i>
+            {{ form.role }}
+        </div>
+
+        <button type="submit" class="auth-btn">Register</button>
+    </form>
+
+    <div class="auth-switch"> 
+        Already have an account? <a href="{% url 'login' %}">Login</a>
+    </div>
+</div>
+
+{% endblock %}
